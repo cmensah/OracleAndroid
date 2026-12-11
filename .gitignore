@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.gradle/
+app/build/
+local.properties
+*.jks
+*.keystore
+keystore_base64.txt
+oracle.apk
+dist-pages/
+

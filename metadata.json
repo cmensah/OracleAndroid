@@ -1,0 +1,6 @@
+{
+  "name": "ORACLE — Observatoire des Prédictions du Futur",
+  "description": "Observatoire éditorial des prédictions du futur (Android natif Kotlin/Compose + contenu distant GitHub Pages + aperçu interactif).",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

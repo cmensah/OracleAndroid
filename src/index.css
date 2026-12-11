@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --oracle-bg: #F7F6F3;
+    --oracle-surface: #FFFFFF;
+    --oracle-surface-alt: #ECEAE4;
+    --oracle-ink: #17151F;
+    --oracle-secondary: #66636F;
+    --oracle-border: rgba(23, 21, 31, 0.08);
+  }
+
+  .dark {
+    --oracle-bg: #111016;
+    --oracle-surface: #1C1A23;
+    --oracle-surface-alt: #272432;
+    --oracle-ink: #F5F4F8;
+    --oracle-secondary: #A5A1B0;
+    --oracle-border: rgba(245, 244, 248, 0.1);
+  }
+
+  html {
+    background-color: var(--oracle-bg);
+    color: var(--oracle-ink);
+    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--oracle-bg);
+    color: var(--oracle-ink);
+    min-height: 100dvh;
+  }
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

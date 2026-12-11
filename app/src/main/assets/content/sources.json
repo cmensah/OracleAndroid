@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "pamela-aaralyn",
+      "name": "Pamela Aaralyn",
+      "initials": "PA",
+      "type": "Channeler / Bilocation",
+      "priority": "VERY_HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur les cycles 2027 (économie), 2028 (divulgation ET et scène politique américaine), 2031–2033 (réinitialisation financière, pods blancs et bilocation en juin 2033).",
+      "bio": "Channeler et praticienne de bilocation publiant des séances d’exploration de lignes temporelles futures sur sa chaîne YouTube et lors d’entretiens spécialisés.",
+      "domains": [
+        "Extraterrestre & Espace",
+        "Géopolitique & Économie",
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Chaîne YouTube",
+          "url": "https://www.youtube.com/@PamelaAaralyn"
+        },
+        {
+          "label": "Site officiel",
+          "url": "https://www.pamelaaaralyn.com/"
+        }
+      ]
+    },
+    {
+      "id": "polymarket",
+      "name": "Polymarket",
+      "initials": "PM",
+      "type": "Marché prédictif",
+      "priority": "VERY_HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Suivi des marchés majeurs : présidentielles France 2027 et États-Unis 2028, politique monétaire Fed, AGI, Bitcoin, Starship et géopolitique.",
+      "bio": "Plateforme publique de marchés prédictifs décentralisés agrégeant des probabilités implicites sur l’économie, la géopolitique, la technologie et l’espace. Les cotes sont affichées à titre purement informatif.",
+      "domains": [
+        "Géopolitique & Économie",
+        "Technologie & IA",
+        "Extraterrestre & Espace"
+      ],
+      "links": [
+        {
+          "label": "Plateforme Polymarket",
+          "url": "https://polymarket.com/"
+        },
+        {
+          "label": "API publique Gamma",
+          "url": "https://gamma-api.polymarket.com"
+        }
+      ]
+    },
+    {
+      "id": "brian-scott",
+      "name": "Brian Scott · The Reality Revolution",
+      "initials": "BS",
+      "type": "Chaîne relais / Podcast",
+      "priority": "VERY_HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Suivi des entretiens longs consacrés à la conscience, à la physique théorique, aux lignes temporelles et à la série « The Operators ».",
+      "bio": "Auteur et animateur du podcast The Reality Revolution (@brianscott11111), accueillant chercheurs, auteurs et intervenants sur la conscience et l’évolution humaine.",
+      "domains": [
+        "Spiritualité & Prophéties",
+        "Science, Santé & Humanité"
+      ],
+      "links": [
+        {
+          "label": "Chaîne YouTube",
+          "url": "https://www.youtube.com/@brianscott11111"
+        },
+        {
+          "label": "Site officiel",
+          "url": "https://therealityrevolution.com/"
+        }
+      ]
+    },
+    {
+      "id": "next-level-soul",
+      "name": "Next Level Soul Podcast (Alex Ferrari)",
+      "initials": "NL",
+      "type": "Chaîne relais / Podcast",
+      "priority": "VERY_HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Suivi des entretiens d’invités et du dossier dédié aux perspectives 2027.",
+      "bio": "Podcast animé par Alex Ferrari réunissant auteurs, astrologues, médiums, chercheurs et témoins autour de la spiritualité, de la conscience et des transitions sociétales.",
+      "domains": [
+        "Spiritualité & Prophéties",
+        "Extraterrestre & Espace",
+        "Science, Santé & Humanité"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://nextlevelsoul.com/"
+        },
+        {
+          "label": "Chaîne YouTube",
+          "url": "https://www.youtube.com/@NextLevelSoul"
+        },
+        {
+          "label": "Dossier 2027",
+          "url": "https://nextlevelsoul.com/2027-predictions/"
+        }
+      ]
+    },
+    {
+      "id": "pam-gregory",
+      "name": "Pam Gregory",
+      "initials": "PG",
+      "type": "Astrologue",
+      "priority": "VERY_HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Analyse des transits majeurs 2026–2033 : conjonction Saturne–Neptune à 0° Bélier et entrée d’Uranus en Gémeaux.",
+      "bio": "Astrologue britannique reconnue pour ses analyses des grands cycles planétaires lents (Pluton, Neptune, Uranus) et de leurs résonances sociétales.",
+      "domains": [
+        "Spiritualité & Prophéties",
+        "Géopolitique & Économie"
+      ],
+      "links": [
+        {
+          "label": "Chaîne YouTube",
+          "url": "https://www.youtube.com/@PamGregoryOfficial"
+        },
+        {
+          "label": "Site officiel",
+          "url": "https://www.thenextstep.uk.com/"
+        }
+      ]
+    },
+    {
+      "id": "future-forecasting-group",
+      "name": "Future Forecasting Group",
+      "initials": "FF",
+      "type": "Remote Viewing",
+      "priority": "VERY_HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Suivi des sessions collectives de vision à distance (Dick Allgire, Edward Riordan) portant sur les bascules géophysiques et financières 2027–2030.",
+      "bio": "Collectif de praticiens en vision à distance (remote viewing) fondé notamment avec Dick Allgire et Edward Riordan, publiant des rapports exploratoires sur des événements futurs.",
+      "domains": [
+        "Nature & Climat",
+        "Géopolitique & Économie",
+        "Extraterrestre & Espace"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://ffgrv.com/"
+        }
+      ]
+    },
+    {
+      "id": "craig-hamilton-parker",
+      "name": "Craig Hamilton-Parker",
+      "initials": "CH",
+      "type": "Médium / Voyant",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Prévisions 2026–2027 publiées sur psychics.co.uk et YouTube : tensions géopolitiques, Europe, Royaume-Uni et famille royale.",
+      "bio": "Médium et auteur britannique publiant chaque année ses visions politiques, économiques et géopolitiques mêlant médiumnité et lectures Nadi.",
+      "domains": [
+        "Géopolitique & Économie",
+        "Nature & Climat"
+      ],
+      "links": [
+        {
+          "label": "Chaîne YouTube",
+          "url": "https://www.youtube.com/@CraigHamiltonParker"
+        },
+        {
+          "label": "Site officiel",
+          "url": "https://psychics.co.uk/"
+        },
+        {
+          "label": "Articles",
+          "url": "https://psychics.co.uk/articles/"
+        }
+      ]
+    },
+    {
+      "id": "bashar-darryl-anka",
+      "name": "Bashar / Darryl Anka",
+      "initials": "BA",
+      "type": "Channeler",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Suivi de la fenêtre 2026–2027 présentée comme période charnière de contact ouvert extraterrestre.",
+      "bio": "Darryl Anka anime depuis plus de quatre décennies des séances publiques de channeling sous le nom de Bashar, axées sur la conscience et le contact extraterrestre.",
+      "domains": [
+        "Extraterrestre & Espace",
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://www.bashar.org/"
+        },
+        {
+          "label": "Chaîne YouTube",
+          "url": "https://www.youtube.com/@BasharCommunications"
+        }
+      ]
+    },
+    {
+      "id": "daniel-scranton",
+      "name": "Daniel Scranton",
+      "initials": "DS",
+      "type": "Channeler",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur les messages quotidiens dédiés aux cycles de conscience et aux perspectives de contact.",
+      "bio": "Channeler vocal publiant quotidiennement des transmissions consacrées à l’évolution spirituelle collective et aux interactions galactiques.",
+      "domains": [
+        "Spiritualité & Prophéties",
+        "Extraterrestre & Espace"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://danielscranton.com/"
+        },
+        {
+          "label": "Chaîne YouTube",
+          "url": "https://www.youtube.com/@DanielScranton"
+        }
+      ]
+    },
+    {
+      "id": "blossom-goodchild",
+      "name": "Blossom Goodchild",
+      "initials": "BG",
+      "type": "Channeler",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur les transcriptions hebdomadaires attribuées à la Federation of Light.",
+      "bio": "Auteure et channeler publiant des dialogues réguliers avec la Federation of Light portant sur les transformations planétaires.",
+      "domains": [
+        "Spiritualité & Prophéties",
+        "Extraterrestre & Espace"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://www.blossomgoodchild.com/"
+        }
+      ]
+    },
+    {
+      "id": "farsight-institute",
+      "name": "Farsight Institute & Courtney Brown",
+      "initials": "FI",
+      "type": "Remote Viewing",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur les projets mensuels Time-Cross et les dossiers Spotlight Vault.",
+      "bio": "Institut de vision à distance dirigé par Courtney Brown, publiant les séries Time-Cross visant à anticiper des événements géopolitiques, climatiques et UAP.",
+      "domains": [
+        "Extraterrestre & Espace",
+        "Nature & Climat",
+        "Géopolitique & Économie"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://farsight.org/"
+        },
+        {
+          "label": "Spotlight Vault",
+          "url": "https://farsight.org/FarsightPress/Spotlight_Vault/"
+        }
+      ]
+    },
+    {
+      "id": "elizabeth-april",
+      "name": "Elizabeth April",
+      "initials": "EA",
+      "type": "Remote Viewing",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur les mises à jour cosmiques et les sessions de vision à distance publiées sur YouTube.",
+      "bio": "Praticienne de vision à distance et auteure partageant des lectures intuitives sur la conscience humaine et les phénomènes galactiques.",
+      "domains": [
+        "Extraterrestre & Espace",
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://elizabethapril.com/"
+        },
+        {
+          "label": "Chaîne YouTube",
+          "url": "https://www.youtube.com/@ElizabethApril"
+        }
+      ]
+    },
+    {
+      "id": "lee-harris",
+      "name": "Lee Harris",
+      "initials": "LH",
+      "type": "Intuitif / Channeler",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur les bulletins mensuels Energy Update consacrés aux dynamiques collectives.",
+      "bio": "Auteur et intuitif britannique publiant chaque mois des bulletins énergétiques suivis à l’international.",
+      "domains": [
+        "Spiritualité & Prophéties",
+        "Science, Santé & Humanité"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://www.leeharrisenergy.com/"
+        },
+        {
+          "label": "Chaîne YouTube",
+          "url": "https://www.youtube.com/@LeeHarrisEnergy"
+        }
+      ]
+    },
+    {
+      "id": "molly-mccord",
+      "name": "Molly McCord",
+      "initials": "MM",
+      "type": "Astrologue",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur les cycles astrologiques 2026–2028 et les mouvements des planètes lentes.",
+      "bio": "Astrologue évolutive et auteure analysant les grands cycles planétaires et leurs effets sur les transitions collectives.",
+      "domains": [
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://www.mollymccord.online/"
+        }
+      ]
+    },
+    {
+      "id": "debra-silverman",
+      "name": "Debra Silverman",
+      "initials": "DS",
+      "type": "Astrologue",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur ses interventions dans le podcast Next Level Soul.",
+      "bio": "Astrologue et psychothérapeute intervenant régulièrement dans Next Level Soul pour commenter les grandes périodes astrologiques.",
+      "domains": [
+        "Spiritualité & Prophéties",
+        "Science, Santé & Humanité"
+      ],
+      "links": [
+        {
+          "label": "Entretiens Next Level Soul",
+          "url": "https://nextlevelsoul.com/"
+        }
+      ]
+    },
+    {
+      "id": "katy-jane",
+      "name": "Dr. Katy Jane",
+      "initials": "KJ",
+      "type": "Astrologie védique",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur ses analyses d’astrologie védique diffusées via Next Level Soul.",
+      "bio": "Spécialiste d’astrologie védique (Jyotish) invitée sur Next Level Soul pour décrypter les cycles temporels mondiaux.",
+      "domains": [
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Entretiens Next Level Soul",
+          "url": "https://nextlevelsoul.com/"
+        }
+      ]
+    },
+    {
+      "id": "matias-de-stefano",
+      "name": "Matías De Stefano",
+      "initials": "MD",
+      "type": "Chercheur conscience",
+      "priority": "HIGH",
+      "language": "Anglais / Espagnol",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur ses interventions consacrées à l’évolution planétaire et aux cycles humains sur Next Level Soul.",
+      "bio": "Conférencier et auteur argentin abordant la mémoire planétaire, la géographie sacrée et la transformation de la conscience humaine.",
+      "domains": [
+        "Spiritualité & Prophéties",
+        "Science, Santé & Humanité"
+      ],
+      "links": [
+        {
+          "label": "Entretiens Next Level Soul",
+          "url": "https://nextlevelsoul.com/"
+        }
+      ]
+    },
+    {
+      "id": "allison-carmany",
+      "name": "Allison Carmany",
+      "initials": "AC",
+      "type": "Médium",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur ses entretiens diffusés via Next Level Soul.",
+      "bio": "Médium intervenant sur Next Level Soul autour des perspectives d’évolution spirituelle et collective.",
+      "domains": [
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Entretiens Next Level Soul",
+          "url": "https://nextlevelsoul.com/"
+        }
+      ]
+    },
+    {
+      "id": "isabeau-maxwell",
+      "name": "Isabeau Maxwell",
+      "initials": "IM",
+      "type": "Médium",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur ses entretiens et visions partagées via Next Level Soul.",
+      "bio": "Médium invitée sur Next Level Soul pour ses lectures portant sur les prochaines années et les transitions sociales.",
+      "domains": [
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Entretiens Next Level Soul",
+          "url": "https://nextlevelsoul.com/"
+        }
+      ]
+    },
+    {
+      "id": "chris-bledsoe",
+      "name": "Chris Bledsoe",
+      "initials": "CB",
+      "type": "Témoin / Prophète",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Suivi de la prophétie de l’alignement Régulus–Sphinx initialement située à Pâques 2026 puis réorientée au 7 octobre 2026.",
+      "bio": "Auteur du livre UFO of God, témoin américain relatant depuis 2007 des expériences de phénomènes lumineux et des messages prophétiques.",
+      "domains": [
+        "Extraterrestre & Espace",
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Entretiens Next Level Soul",
+          "url": "https://nextlevelsoul.com/"
+        }
+      ]
+    },
+    {
+      "id": "gregg-braden",
+      "name": "Gregg Braden",
+      "initials": "GB",
+      "type": "Chercheur / Auteur",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur le programme « Pure Human » et l’horizon critique 2030 face au transhumanisme.",
+      "bio": "Auteur américain et ancien géologue informatique explorant les passerelles entre sciences du vivant, cycles fractals du temps et résilience humaine.",
+      "domains": [
+        "Science, Santé & Humanité",
+        "Nature & Climat",
+        "Technologie & IA"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://greggbraden.com/"
+        }
+      ]
+    },
+    {
+      "id": "peter-russell",
+      "name": "Peter Russell",
+      "initials": "PR",
+      "type": "Physicien / Conscience",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Entretien sur The Reality Revolution consacré au franchissement d’un seuil évolutif vers un « esprit global ».",
+      "bio": "Physicien, informaticien et auteur britannique spécialisé dans l’étude de la conscience et le concept de « cerveau global ».",
+      "domains": [
+        "Science, Santé & Humanité",
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Chaîne relais Brian Scott",
+          "url": "https://www.youtube.com/@brianscott11111"
+        }
+      ]
+    },
+    {
+      "id": "lily-nova",
+      "name": "Lily Nova",
+      "initials": "LN",
+      "type": "Lignes temporelles",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur ses interventions consacrées aux lignes temporelles et au contact sur la chaîne de Brian Scott.",
+      "bio": "Photographe du ciel et conférencière invitée sur The Reality Revolution autour des phénomènes célestes et des transitions de conscience.",
+      "domains": [
+        "Extraterrestre & Espace",
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Chaîne relais Brian Scott",
+          "url": "https://www.youtube.com/@brianscott11111"
+        }
+      ]
+    },
+    {
+      "id": "kyle-boyd",
+      "name": "Kyle Boyd",
+      "initials": "KB",
+      "type": "Lignes temporelles",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur ses entretiens sur les lignes temporelles sur la chaîne de Brian Scott (@brianscott11111).",
+      "bio": "Intervenant invité sur The Reality Revolution abordant les bascules de lignes temporelles et l’évolution collective.",
+      "domains": [
+        "Spiritualité & Prophéties",
+        "Extraterrestre & Espace"
+      ],
+      "links": [
+        {
+          "label": "Chaîne relais Brian Scott",
+          "url": "https://www.youtube.com/@brianscott11111"
+        }
+      ]
+    },
+    {
+      "id": "athos-salome",
+      "name": "Athos Salomé",
+      "initials": "AS",
+      "type": "Parapsychologue / Voyant",
+      "priority": "HIGH",
+      "language": "Portugais / Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille sur ses prises de position publiques concernant la géopolitique, la cybersécurité et le climat.",
+      "bio": "Parapsychologue brésilien régulièrement repris par la presse internationale pour ses prévisions annuelles.",
+      "domains": [
+        "Géopolitique & Économie",
+        "Nature & Climat",
+        "Technologie & IA"
+      ],
+      "links": []
+    },
+    {
+      "id": "avi-loeb",
+      "name": "Avi Loeb",
+      "initials": "AL",
+      "type": "Astrophysicien Harvard",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Suivi des publications scientifiques du Projet Galileo et de l’étude des objets interstellaires comme 3I/ATLAS.",
+      "bio": "Astrophysicien à l’université Harvard, directeur du Projet Galileo dédié à la recherche scientifique et ouverte de technosignatures et de phénomènes aérospatiaux non identifiés.",
+      "domains": [
+        "Extraterrestre & Espace",
+        "Science, Santé & Humanité"
+      ],
+      "links": [
+        {
+          "label": "Projet Galileo (Harvard)",
+          "url": "https://projects.iq.harvard.edu/galileo"
+        }
+      ]
+    },
+    {
+      "id": "ray-kurzweil",
+      "name": "Ray Kurzweil",
+      "initials": "RK",
+      "type": "Futurologue",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Confirmation dans The Singularity Is Nearer (2024) des jalons AGI 2029, longévité début des années 2030 et Singularité 2045.",
+      "bio": "Inventeur, informaticien et futurologue américain, auteur de The Singularity Is Near et The Singularity Is Nearer.",
+      "domains": [
+        "Technologie & IA",
+        "Science, Santé & Humanité"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://www.kurzweilai.net/"
+        }
+      ]
+    },
+    {
+      "id": "nick-bostrom",
+      "name": "Nick Bostrom",
+      "initials": "NB",
+      "type": "Philosophe Oxford",
+      "priority": "HIGH",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Travaux sur le calendrier optimal et la gouvernance de la super-intelligence artificielle.",
+      "bio": "Philosophe suédois, ancien directeur du Future of Humanity Institute à Oxford, auteur de Superintelligence : Paths, Dangers, Strategies.",
+      "domains": [
+        "Technologie & IA",
+        "Science, Santé & Humanité"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://nickbostrom.com/"
+        }
+      ]
+    },
+    {
+      "id": "lee-carroll-kryon",
+      "name": "Lee Carroll / Kryon",
+      "initials": "LC",
+      "type": "Channeler",
+      "priority": "MEDIUM",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille périodique sur les conférences et messages Kryon.",
+      "bio": "Auteur américain publiant depuis 1989 les enseignements de Kryon sur l’évolution de la conscience humaine.",
+      "domains": [
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://kryon.com/"
+        }
+      ]
+    },
+    {
+      "id": "wendy-kennedy",
+      "name": "Wendy Kennedy",
+      "initials": "WK",
+      "type": "Channeler",
+      "priority": "MEDIUM",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille périodique sur les publications Higher Frequencies.",
+      "bio": "Intuitive et channeler partageant des perspectives sur les cycles de transformation personnelle et collective.",
+      "domains": [
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://www.higherfrequencies.net/"
+        }
+      ]
+    },
+    {
+      "id": "geoffrey-hoppe",
+      "name": "Geoffrey Hoppe / Adamus Saint-Germain",
+      "initials": "GH",
+      "type": "Channeler",
+      "priority": "MEDIUM",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille périodique sur les sessions mensuelles du Crimson Circle.",
+      "bio": "Cofondateur du Crimson Circle, animant des sessions consacrées aux transformations de la conscience moderne.",
+      "domains": [
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://www.crimsoncircle.com/"
+        }
+      ]
+    },
+    {
+      "id": "colette-baron-reid",
+      "name": "Colette Baron-Reid",
+      "initials": "CB",
+      "type": "Intuitive / Auteure",
+      "priority": "MEDIUM",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille périodique sur les lectures annuelles publiées sur son site.",
+      "bio": "Auteure et conseillère intuitive canadienne publiant des synthèses symboliques sur les cycles à venir.",
+      "domains": [
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://www.colettebaronreid.com/"
+        }
+      ]
+    },
+    {
+      "id": "paul-selig",
+      "name": "Paul Selig",
+      "initials": "PS",
+      "type": "Channeler / Auteur",
+      "priority": "MEDIUM",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille périodique sur ses ouvrages et entretiens consacrés aux changements collectifs.",
+      "bio": "Auteur et professeur américain connu pour ses ouvrages de channeling sur la transformation spirituelle.",
+      "domains": [
+        "Spiritualité & Prophéties"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://paulselig.com/"
+        }
+      ]
+    },
+    {
+      "id": "billy-carson",
+      "name": "Billy Carson",
+      "initials": "BC",
+      "type": "Auteur / Média",
+      "priority": "MEDIUM",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille périodique sur les interventions 4biddenknowledge portant sur l’espace, l’histoire ancienne et la technologie.",
+      "bio": "Fondateur de 4biddenknowledge, intervenant sur les sujets liés à l’exploration spatiale, aux civilisations anciennes et aux technologies émergentes.",
+      "domains": [
+        "Extraterrestre & Espace",
+        "Technologie & IA"
+      ],
+      "links": []
+    },
+    {
+      "id": "riz-mirza",
+      "name": "Riz Mirza",
+      "initials": "RM",
+      "type": "Channeler",
+      "priority": "MEDIUM",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille périodique sur les sessions publiques Circle of Light.",
+      "bio": "Animateur des rencontres Circle of Light consacrées aux messages spirituels et aux perspectives collectives.",
+      "domains": [
+        "Spiritualité & Prophéties"
+      ],
+      "links": []
+    },
+    {
+      "id": "joseph-tittel",
+      "name": "Joseph Tittel",
+      "initials": "JT",
+      "type": "Médium / Voyant",
+      "priority": "MEDIUM",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille périodique sur les prévisions annuelles publiées sur josephtittel.com.",
+      "bio": "Médium américain publiant chaque début d’année une liste structurée de prévisions mondiales.",
+      "domains": [
+        "Géopolitique & Économie",
+        "Nature & Climat"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://josephtittel.com/"
+        }
+      ]
+    },
+    {
+      "id": "brandon-biggs",
+      "name": "Brandon Biggs",
+      "initials": "BB",
+      "type": "Prophéties / Prédicateur",
+      "priority": "MEDIUM",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Veille périodique sur ses déclarations publiques concernant l’économie et la géopolitique.",
+      "bio": "Intervenant américain partageant sur Internet des visions et avertissements à caractère prophétique.",
+      "domains": [
+        "Spiritualité & Prophéties",
+        "Géopolitique & Économie"
+      ],
+      "links": []
+    },
+    {
+      "id": "michio-kaku",
+      "name": "Michio Kaku",
+      "initials": "MK",
+      "type": "Physicien théoricien",
+      "priority": "MEDIUM",
+      "language": "Anglais",
+      "lastWatchedDate": "2026-12-11",
+      "lastWatchedSummary": "Suivi des horizons annoncés dans Quantum Supremacy concernant l’informatique quantique et la fusion nucléaire.",
+      "bio": "Physicien théoricien américain (City College of New York) et vulgarisateur scientifique, auteur de Quantum Supremacy.",
+      "domains": [
+        "Technologie & IA",
+        "Science, Santé & Humanité",
+        "Nature & Climat"
+      ],
+      "links": [
+        {
+          "label": "Site officiel",
+          "url": "https://mkaku.org/"
+        }
+      ]
+    }
+  ]
+}

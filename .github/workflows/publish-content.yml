@@ -1,0 +1,76 @@
+name: Publish ORACLE Content (GitHub Pages)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "content/**"
+      - "scripts/**"
+      - ".github/workflows/publish-content.yml"
+  schedule:
+    - cron: "0 */3 * * *"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "oracle-pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Lire le dernier versionCode APK publié
+        id: latest_apk
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=$(gh release view --json tagName --jq '.tagName' 2>/dev/null || echo "")
+          CODE=$(echo "$TAG" | sed -n 's/^v[0-9]*\.[0-9]*\.\([0-9]*\)$/\1/p')
+          if [ -z "$CODE" ]; then CODE="1"; fi
+          echo "version_code=$CODE" >> "$GITHUB_OUTPUT"
+
+      - name: Valider les JSON, actualiser Polymarket et générer GitHub Pages
+        env:
+          ORACLE_LATEST_VERSION_CODE: ${{ steps.latest_apk.outputs.version_code }}
+          ORACLE_APK_URL: https://github.com/${{ github.repository }}/releases/latest/download/oracle.apk
+        run: node scripts/build-content.mjs --pages --refresh-polymarket
+
+      - name: Enregistrer l’historique des cotes Polymarket (si modifié)
+        run: |
+          if [ -f content/polymarket-history.json ] && ! git diff --quiet content/polymarket-history.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add content/polymarket-history.json
+            git commit -m "chore(polymarket): mise à jour historique des cotes [skip ci]"
+            git push
+          fi
+
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Préparer l’artefact GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-pages
+
+      - name: Déployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

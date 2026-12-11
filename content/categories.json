@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "et_cosmos",
+      "label": "Extraterrestre & Espace",
+      "shortLabel": "Cosmos & UAP",
+      "colorHex": "#BBA7FF",
+      "textColorHex": "#17151F",
+      "illustrationKey": "ringed_planet",
+      "order": 1
+    },
+    {
+      "id": "geopolitique_economie",
+      "label": "Géopolitique & Économie",
+      "shortLabel": "Géopolitique",
+      "colorHex": "#8CC8FF",
+      "textColorHex": "#17151F",
+      "illustrationKey": "monument_columns",
+      "order": 2
+    },
+    {
+      "id": "tech_ia",
+      "label": "Technologie & IA",
+      "shortLabel": "Tech & IA",
+      "colorHex": "#D6F45B",
+      "textColorHex": "#17151F",
+      "illustrationKey": "prism",
+      "order": 3
+    },
+    {
+      "id": "spiritualite_propheties",
+      "label": "Spiritualité & Prophéties",
+      "shortLabel": "Spiritualité",
+      "colorHex": "#FF9FCB",
+      "textColorHex": "#17151F",
+      "illustrationKey": "lake_eclipse",
+      "order": 4
+    },
+    {
+      "id": "nature_climat",
+      "label": "Nature & Climat",
+      "shortLabel": "Nature & Climat",
+      "colorHex": "#6EE2B0",
+      "textColorHex": "#17151F",
+      "illustrationKey": "cloud_volcano",
+      "order": 5
+    },
+    {
+      "id": "science_sante_humanite",
+      "label": "Science, Santé & Humanité",
+      "shortLabel": "Science & Santé",
+      "colorHex": "#FFA55C",
+      "textColorHex": "#17151F",
+      "illustrationKey": "astronaut_visor",
+      "order": 6
+    }
+  ]
+}

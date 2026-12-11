@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026-12-11T10:00:00Z",
+  "files": {
+    "predictions.json": "c851e834ce6d8467d3cad92ef57a7974ba3dc984a36c6cca28280f28da26cbca",
+    "sources.json": "78cdd7f818fabca3d83f900c6a2657da165b753c52a1cfb93431bd6235cfae2a",
+    "categories.json": "c56fac30cf313c49898ada81a7c5608738e31704e7e4d747c5a744a8eaf2bdb3"
+  },
+  "latestAppVersionCode": 1,
+  "apkUrl": "https://github.com/PSEUDO/DEPOT/releases/latest/download/oracle.apk"
+}
