@@ -63,8 +63,16 @@ jobs:
             git push
           fi
 
+      - name: Maintenir actif le cache de signature APK
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/oracle-keystore
+          key: oracle-signing-keystore-v1
+
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Préparer l’artefact GitHub Pages
         uses: actions/upload-pages-artifact@v3

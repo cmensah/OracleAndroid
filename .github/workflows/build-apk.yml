@@ -38,34 +38,73 @@ jobs:
       - name: Embarquer les polices Bricolage Grotesque et Figtree
         run: |
           mkdir -p app/src/main/assets/fonts
-          curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/bricolagegrotesque/BricolageGrotesque%5Bopsz%2Cwdth%2Cwght%5D.ttf" -o app/src/main/assets/fonts/bricolage_grotesque_bold.ttf || true
-          cp app/src/main/assets/fonts/bricolage_grotesque_bold.ttf app/src/main/assets/fonts/bricolage_grotesque_semibold.ttf || true
-          cp app/src/main/assets/fonts/bricolage_grotesque_bold.ttf app/src/main/assets/fonts/bricolage_grotesque_extrabold.ttf || true
-          curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/figtree/Figtree%5Bwght%5D.ttf" -o app/src/main/assets/fonts/figtree_regular.ttf || true
-          cp app/src/main/assets/fonts/figtree_regular.ttf app/src/main/assets/fonts/figtree_medium.ttf || true
-          cp app/src/main/assets/fonts/figtree_regular.ttf app/src/main/assets/fonts/figtree_semibold.ttf || true
+          if curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/bricolagegrotesque/BricolageGrotesque%5Bopsz%2Cwdth%2Cwght%5D.ttf" -o app/src/main/assets/fonts/bricolage_grotesque_bold.ttf && [ -s app/src/main/assets/fonts/bricolage_grotesque_bold.ttf ]; then
+            cp app/src/main/assets/fonts/bricolage_grotesque_bold.ttf app/src/main/assets/fonts/bricolage_grotesque_semibold.ttf
+            cp app/src/main/assets/fonts/bricolage_grotesque_bold.ttf app/src/main/assets/fonts/bricolage_grotesque_extrabold.ttf
+          else
+            rm -f app/src/main/assets/fonts/bricolage_grotesque_*.ttf
+          fi
+          if curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/figtree/Figtree%5Bwght%5D.ttf" -o app/src/main/assets/fonts/figtree_regular.ttf && [ -s app/src/main/assets/fonts/figtree_regular.ttf ]; then
+            cp app/src/main/assets/fonts/figtree_regular.ttf app/src/main/assets/fonts/figtree_medium.ttf
+            cp app/src/main/assets/fonts/figtree_regular.ttf app/src/main/assets/fonts/figtree_semibold.ttf
+          else
+            rm -f app/src/main/assets/fonts/figtree_*.ttf
+          fi
 
       - name: Configurer Gradle (sans Gradle Wrapper requis)
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
 
-      - name: Décoder le keystore de signature
+      - name: Restaurer ou mettre en cache la clé de signature automatique
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/oracle-keystore
+          key: oracle-signing-keystore-v1
+
+      - name: Préparer la signature automatique (zéro configuration manuelle)
         env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          SECRET_KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          SECRET_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::Le secret KEYSTORE_BASE64 est manquant. Consultez le README pour créer et enregistrer votre clé de signature."
-            exit 1
+          KS_DIR="${{ runner.temp }}/oracle-keystore"
+          mkdir -p "$KS_DIR"
+
+          if [ -n "$SECRET_KEYSTORE_BASE64" ]; then
+            echo "$SECRET_KEYSTORE_BASE64" | base64 --decode > "$KS_DIR/secret-release.jks"
+            echo "KEYSTORE_PATH=$KS_DIR/secret-release.jks" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$SECRET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$SECRET_KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$SECRET_KEY_PASSWORD" >> "$GITHUB_ENV"
+          else
+            if [ ! -f "$KS_DIR/oracle.jks" ] || [ ! -f "$KS_DIR/keystore.env" ]; then
+              AUTO_PASS=$(openssl rand -hex 24)
+              echo "::add-mask::$AUTO_PASS"
+              keytool -genkeypair -v \
+                -keystore "$KS_DIR/oracle.jks" \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -alias oracle \
+                -storepass "$AUTO_PASS" \
+                -keypass "$AUTO_PASS" \
+                -dname "CN=ORACLE, OU=Observatoire, O=ORACLE, L=Paris, C=FR"
+              printf 'AUTO_STORE_PASS=%s\nAUTO_KEY_ALIAS=oracle\n' "$AUTO_PASS" > "$KS_DIR/keystore.env"
+            fi
+
+            # shellcheck disable=SC1090
+            source "$KS_DIR/keystore.env"
+            echo "::add-mask::$AUTO_STORE_PASS"
+            echo "KEYSTORE_PATH=$KS_DIR/oracle.jks" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$AUTO_STORE_PASS" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$AUTO_KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$AUTO_STORE_PASS" >> "$GITHUB_ENV"
           fi
-          echo "$KEYSTORE_BASE64" | base64 --decode > "${{ runner.temp }}/oracle-release.jks"
 
       - name: Compiler l’APK release signé
         env:
-          KEYSTORE_PATH: ${{ runner.temp }}/oracle-release.jks
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           ORACLE_VERSION_CODE: ${{ github.run_number }}
           ORACLE_VERSION_NAME: 1.0.${{ github.run_number }}
         run: gradle :app:assembleRelease --no-daemon
@@ -78,16 +117,15 @@ jobs:
             exit 1
           fi
           cp "$APK_SRC" oracle.apk
-          echo "ORACLE_VERSION_CODE=${{ github.run_number }}" >> "$GITHUB_ENV"
 
       - name: Publier la GitHub Release avec oracle.apk
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: ORACLE v1.0.${{ github.run_number }} (code ${{ github.run_number }})
+          name: ORACLE v1.0.${{ github.run_number }}
           body: |
-            Version Android native signée (`app.oracle.observatoire`, `versionCode`: `${{ github.run_number }}`).
-            Lien permanent : `https://github.com/${{ github.repository }}/releases/latest/download/oracle.apk`
+            Application Android native ORACLE (`app.oracle.observatoire`, build `${{ github.run_number }}`).
+            Téléchargement direct : `https://github.com/${{ github.repository }}/releases/latest/download/oracle.apk`
           files: |
             oracle.apk
           make_latest: true
