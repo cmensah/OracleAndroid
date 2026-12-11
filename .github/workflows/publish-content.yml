@@ -23,11 +23,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  prepare-content:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      pages_enabled: ${{ steps.check_pages.outputs.enabled }}
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -47,20 +46,20 @@ jobs:
           if [ -z "$CODE" ]; then CODE="1"; fi
           echo "version_code=$CODE" >> "$GITHUB_OUTPUT"
 
-      - name: Valider les JSON, actualiser Polymarket et générer GitHub Pages
+      - name: Valider les JSON, actualiser Polymarket et générer le contenu
         env:
           ORACLE_LATEST_VERSION_CODE: ${{ steps.latest_apk.outputs.version_code }}
           ORACLE_APK_URL: https://github.com/${{ github.repository }}/releases/latest/download/oracle.apk
         run: node scripts/build-content.mjs --pages --refresh-polymarket
 
-      - name: Enregistrer l’historique des cotes Polymarket (si modifié)
+      - name: Enregistrer les fichiers de contenu mis à jour (Polymarket & public/content)
         run: |
-          if [ -f content/polymarket-history.json ] && ! git diff --quiet content/polymarket-history.json; then
+          if ! git diff --quiet content/polymarket-history.json public/content; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add content/polymarket-history.json
-            git commit -m "chore(polymarket): mise à jour historique des cotes [skip ci]"
-            git push
+            git add content/polymarket-history.json public/content
+            git commit -m "chore(content): mise à jour automatique du contenu et cotes [skip ci]" || true
+            git push || true
           fi
 
       - name: Maintenir actif le cache de signature APK
@@ -69,16 +68,32 @@ jobs:
           path: ${{ runner.temp }}/oracle-keystore
           key: oracle-signing-keystore-v1
 
-      - name: Configurer GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
+      - name: Vérifier si GitHub Pages est activé
+        id: check_pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "GitHub Pages n’est pas encore activé (Settings -> Pages -> Source: GitHub Actions). Le contenu reste synchronisé via public/content." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
-      - name: Préparer l’artefact GitHub Pages
+      - name: Archiver l’artefact GitHub Pages
+        if: steps.check_pages.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist-pages
 
+  deploy-pages:
+    needs: prepare-content
+    if: needs.prepare-content.outputs.pages_enabled == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Déployer sur GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

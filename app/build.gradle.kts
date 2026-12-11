@@ -38,6 +38,15 @@ fun resolveApkDownloadUrl(): String {
     }
 }
 
+fun resolveFallbackRawBaseUrl(): String {
+    val repo = System.getenv("GITHUB_REPOSITORY")
+    return if (!repo.isNullOrBlank() && repo.contains("/")) {
+        "https://raw.githubusercontent.com/$repo/main/public/content/"
+    } else {
+        ""
+    }
+}
+
 val resolvedVersionCode = (providers.gradleProperty("versionCode").orNull
     ?: System.getenv("ORACLE_VERSION_CODE"))
     ?.toIntOrNull()
@@ -59,6 +68,7 @@ android {
         versionName = resolvedVersionName
 
         buildConfigField("String", "CONTENT_BASE_URL", "\"${resolveGitHubPagesBaseUrl()}\"")
+        buildConfigField("String", "FALLBACK_CONTENT_BASE_URL", "\"${resolveFallbackRawBaseUrl()}\"")
         buildConfigField("String", "APK_DOWNLOAD_URL", "\"${resolveApkDownloadUrl()}\"")
         buildConfigField("int", "SUPPORTED_SCHEMA_VERSION", "1")
 

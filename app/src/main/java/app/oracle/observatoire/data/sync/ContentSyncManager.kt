@@ -73,62 +73,75 @@ class ContentSyncManager(
     }
 
     suspend fun syncFromRemote(force: Boolean = false): SyncOutcome = withContext(Dispatchers.IO) {
-        val baseUrl = BuildConfig.CONTENT_BASE_URL
-        if (baseUrl.isBlank()) {
+        val candidateUrls = listOf(
+            BuildConfig.CONTENT_BASE_URL,
+            BuildConfig.FALLBACK_CONTENT_BASE_URL
+        ).filter { it.isNotBlank() }.distinct()
+
+        if (candidateUrls.isEmpty()) {
             return@withContext SyncOutcome.AlreadyUpToDate
         }
 
-        return@withContext runCatching {
-            val manifestRaw = httpGetText("${baseUrl}manifest.json")
-            val manifest = json.decodeFromString<ManifestDto>(manifestRaw)
-
-            if (manifest.schemaVersion > BuildConfig.SUPPORTED_SCHEMA_VERSION) {
-                prefsStore.recordSchemaUpgradeRequired(manifest.latestAppVersionCode, manifest.apkUrl)
-                return@runCatching SyncOutcome.SchemaTooNew
+        var lastError: Throwable? = null
+        for (baseUrl in candidateUrls) {
+            val attempt = runCatching { syncFromBaseUrl(baseUrl, force) }
+            if (attempt.isSuccess) {
+                return@withContext attempt.getOrThrow()
             }
-
-            val currentPrefs = prefsStore.current()
-            if (!force && manifest.contentVersion == currentPrefs.lastContentVersion && currentPrefs.lastContentVersion.isNotBlank()) {
-                prefsStore.recordCheckWithoutChanges(manifest.latestAppVersionCode, manifest.apkUrl)
-                return@runCatching SyncOutcome.AlreadyUpToDate
-            }
-
-            val predictionsRaw = httpGetText("${baseUrl}predictions.json")
-            val sourcesRaw = httpGetText("${baseUrl}sources.json")
-            val categoriesRaw = httpGetText("${baseUrl}categories.json")
-
-            // Vérification stricte des empreintes SHA-256 avant toute écriture en base
-            verifyHash("predictions.json", predictionsRaw, manifest.files["predictions.json"])
-            verifyHash("sources.json", sourcesRaw, manifest.files["sources.json"])
-            verifyHash("categories.json", categoriesRaw, manifest.files["categories.json"])
-
-            val categories = json.decodeFromString<CategoriesEnvelope>(categoriesRaw).categories
-            val sources = json.decodeFromString<SourcesEnvelope>(sourcesRaw).sources
-            val predictions = json.decodeFromString<PredictionsEnvelope>(predictionsRaw).predictions
-
-            require(categories.isNotEmpty()) { "categories.json vide" }
-            require(sources.isNotEmpty()) { "sources.json vide" }
-
-            val dao = database.oracleDao()
-            val previousIds = dao.getAllPredictionIds().toSet()
-            val newlyAddedIds = predictions.map { it.id }.toSet() - previousIds
-
-            dao.replaceAllContent(
-                categories = categories.map { CategoryEntity(it.id, json.encodeToString(it), it.order) },
-                sources = sources.map { SourceEntity(it.id, json.encodeToString(it)) },
-                predictions = predictions.map { PredictionEntity(it.id, json.encodeToString(it)) }
-            )
-
-            prefsStore.recordSyncSuccess(
-                contentVersion = manifest.contentVersion,
-                newlyAddedIds = newlyAddedIds,
-                latestAppVersionCode = manifest.latestAppVersionCode,
-                apkUrl = manifest.apkUrl
-            )
-            SyncOutcome.Updated(newlyAddedIds.size)
-        }.getOrElse { error ->
-            SyncOutcome.Failed(error.message ?: "Erreur réseau")
+            lastError = attempt.exceptionOrNull()
         }
+
+        SyncOutcome.Failed(lastError?.message ?: "Erreur réseau")
+    }
+
+    private suspend fun syncFromBaseUrl(baseUrl: String, force: Boolean): SyncOutcome {
+        val manifestRaw = httpGetText("${baseUrl}manifest.json")
+        val manifest = json.decodeFromString<ManifestDto>(manifestRaw)
+
+        if (manifest.schemaVersion > BuildConfig.SUPPORTED_SCHEMA_VERSION) {
+            prefsStore.recordSchemaUpgradeRequired(manifest.latestAppVersionCode, manifest.apkUrl)
+            return SyncOutcome.SchemaTooNew
+        }
+
+        val currentPrefs = prefsStore.current()
+        if (!force && manifest.contentVersion == currentPrefs.lastContentVersion && currentPrefs.lastContentVersion.isNotBlank()) {
+            prefsStore.recordCheckWithoutChanges(manifest.latestAppVersionCode, manifest.apkUrl)
+            return SyncOutcome.AlreadyUpToDate
+        }
+
+        val predictionsRaw = httpGetText("${baseUrl}predictions.json")
+        val sourcesRaw = httpGetText("${baseUrl}sources.json")
+        val categoriesRaw = httpGetText("${baseUrl}categories.json")
+
+        // Vérification stricte des empreintes SHA-256 avant toute écriture en base
+        verifyHash("predictions.json", predictionsRaw, manifest.files["predictions.json"])
+        verifyHash("sources.json", sourcesRaw, manifest.files["sources.json"])
+        verifyHash("categories.json", categoriesRaw, manifest.files["categories.json"])
+
+        val categories = json.decodeFromString<CategoriesEnvelope>(categoriesRaw).categories
+        val sources = json.decodeFromString<SourcesEnvelope>(sourcesRaw).sources
+        val predictions = json.decodeFromString<PredictionsEnvelope>(predictionsRaw).predictions
+
+        require(categories.isNotEmpty()) { "categories.json vide" }
+        require(sources.isNotEmpty()) { "sources.json vide" }
+
+        val dao = database.oracleDao()
+        val previousIds = dao.getAllPredictionIds().toSet()
+        val newlyAddedIds = predictions.map { it.id }.toSet() - previousIds
+
+        dao.replaceAllContent(
+            categories = categories.map { CategoryEntity(it.id, json.encodeToString(it), it.order) },
+            sources = sources.map { SourceEntity(it.id, json.encodeToString(it)) },
+            predictions = predictions.map { PredictionEntity(it.id, json.encodeToString(it)) }
+        )
+
+        prefsStore.recordSyncSuccess(
+            contentVersion = manifest.contentVersion,
+            newlyAddedIds = newlyAddedIds,
+            latestAppVersionCode = manifest.latestAppVersionCode,
+            apkUrl = manifest.apkUrl
+        )
+        return SyncOutcome.Updated(newlyAddedIds.size)
     }
 
     private fun verifyHash(fileName: String, content: String, expectedSha256: String?) {
